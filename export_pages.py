@@ -52,7 +52,10 @@ def main() -> None:
     expected = model.predict_proba(first)[0]
     np.testing.assert_allclose(exported, expected, rtol=1e-10, atol=1e-10)
     artifact["self_check"] = {"input": first.iloc[0].to_dict(), "probabilities": dict(zip(meta["classes"], expected.tolist()))}
-    (DOCS / "model.json").write_text(json.dumps(artifact, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    model_json = json.dumps(artifact, ensure_ascii=False, separators=(",", ":"))
+    (DOCS / "model.json").write_text(model_json, encoding="utf-8")
+    # Los navegadores bloquean fetch(file://); el script permite abrir index.html localmente.
+    (DOCS / "model-data.js").write_text("window.BIM_LOCAL_MODEL=" + model_json + ";\n", encoding="utf-8")
     print(f"Exportado model.json ({(DOCS / 'model.json').stat().st_size:,} bytes); validación exacta completada.")
 
 
