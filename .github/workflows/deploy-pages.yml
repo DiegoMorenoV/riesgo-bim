@@ -26,5 +26,8 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
+      # GitHub puede tardar unos segundos en indexar el artefacto recién finalizado.
+      - name: Wait for artifact indexing
+        run: sleep 20
       - id: deployment
         uses: actions/deploy-pages@v4
