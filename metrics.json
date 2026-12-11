@@ -1,0 +1,394 @@
+{
+  "model": "LightGBMClassifier",
+  "selection": "Mayor F1 macro en validación cruzada estratificada de 5 particiones",
+  "features": [
+    "Project_Type",
+    "Location",
+    "Duration",
+    "Planned_Cost",
+    "Actual_Cost",
+    "Cost_Overrun",
+    "Planned_Duration",
+    "Actual_Duration",
+    "Schedule_Deviation",
+    "Vibration_Level",
+    "Crack_Width",
+    "Load_Bearing_Capacity",
+    "Temperature",
+    "Humidity",
+    "Weather_Condition",
+    "Air_Quality_Index",
+    "Energy_Consumption",
+    "Material_Usage",
+    "Labor_Hours",
+    "Equipment_Utilization",
+    "Accident_Count",
+    "Safety_Risk_Score",
+    "Image_Analysis_Score",
+    "Anomaly_Detected",
+    "Completion_Percentage"
+  ],
+  "numeric": [
+    "Duration",
+    "Planned_Cost",
+    "Actual_Cost",
+    "Cost_Overrun",
+    "Planned_Duration",
+    "Actual_Duration",
+    "Schedule_Deviation",
+    "Vibration_Level",
+    "Crack_Width",
+    "Load_Bearing_Capacity",
+    "Temperature",
+    "Humidity",
+    "Air_Quality_Index",
+    "Energy_Consumption",
+    "Material_Usage",
+    "Labor_Hours",
+    "Equipment_Utilization",
+    "Accident_Count",
+    "Safety_Risk_Score",
+    "Image_Analysis_Score",
+    "Anomaly_Detected",
+    "Completion_Percentage"
+  ],
+  "categorical": [
+    "Project_Type",
+    "Location",
+    "Weather_Condition"
+  ],
+  "classes": [
+    "High",
+    "Low",
+    "Medium"
+  ],
+  "eda": {
+    "rows": 1000,
+    "columns": 27,
+    "missing": 0,
+    "duplicates": 0,
+    "risk_distribution": {
+      "High": 502,
+      "Medium": 342,
+      "Low": 156
+    },
+    "cost_identity_max_abs_error": 7.450580596923828e-09,
+    "schedule_identity_max_abs_error": 4.999999987376214e-07,
+    "safety_summary": {
+      "High": {
+        "Safety_Risk_Score · min": 3.51,
+        "Safety_Risk_Score · mean": 7.46,
+        "Safety_Risk_Score · max": 9.966,
+        "Anomaly_Detected · min": 0,
+        "Anomaly_Detected · mean": 0.267,
+        "Anomaly_Detected · max": 1
+      },
+      "Low": {
+        "Safety_Risk_Score · min": 1.004,
+        "Safety_Risk_Score · mean": 1.854,
+        "Safety_Risk_Score · max": 2.875,
+        "Anomaly_Detected · min": 0,
+        "Anomaly_Detected · mean": 0.0,
+        "Anomaly_Detected · max": 0
+      },
+      "Medium": {
+        "Safety_Risk_Score · min": 1.042,
+        "Safety_Risk_Score · mean": 3.798,
+        "Safety_Risk_Score · max": 5.966,
+        "Anomaly_Detected · min": 0,
+        "Anomaly_Detected · mean": 0.184,
+        "Anomaly_Detected · max": 1
+      }
+    }
+  },
+  "reproduced_cv": {
+    "test_accuracy": 0.966,
+    "test_f1_macro": 0.9620140963741282,
+    "test_f1_weighted": 0.9661004524720692,
+    "test_roc_auc_ovr": 0.9948689326851495
+  },
+  "oof_report": {
+    "High": {
+      "precision": 0.9839357429718876,
+      "recall": 0.9760956175298805,
+      "f1-score": 0.98,
+      "support": 502.0
+    },
+    "Low": {
+      "precision": 0.9551282051282052,
+      "recall": 0.9551282051282052,
+      "f1-score": 0.9551282051282052,
+      "support": 156.0
+    },
+    "Medium": {
+      "precision": 0.9450867052023122,
+      "recall": 0.956140350877193,
+      "f1-score": 0.9505813953488372,
+      "support": 342.0
+    },
+    "accuracy": 0.966,
+    "macro avg": {
+      "precision": 0.9613835511008016,
+      "recall": 0.9624547245117596,
+      "f1-score": 0.9619032001590142,
+      "support": 1000.0
+    },
+    "weighted avg": {
+      "precision": 0.9661553961510784,
+      "recall": 0.966,
+      "f1-score": 0.9660588372093024,
+      "support": 1000.0
+    }
+  },
+  "oof_confusion": [
+    [
+      490,
+      0,
+      12
+    ],
+    [
+      0,
+      149,
+      7
+    ],
+    [
+      8,
+      7,
+      327
+    ]
+  ],
+  "notebook_benchmark": [
+    {
+      "Modelo": "LightGBM",
+      "Accuracy": 0.966,
+      "Accuracy_std": 0.0128,
+      "F1_Macro": 0.962,
+      "F1_Weighted": 0.9661,
+      "ROC_AUC_OvR": 0.9949
+    },
+    {
+      "Modelo": "XGBoost",
+      "Accuracy": 0.965,
+      "Accuracy_std": 0.0122,
+      "F1_Macro": 0.9618,
+      "F1_Weighted": 0.965,
+      "ROC_AUC_OvR": 0.9958
+    },
+    {
+      "Modelo": "HistGradientBoosting",
+      "Accuracy": 0.964,
+      "Accuracy_std": 0.0116,
+      "F1_Macro": 0.9595,
+      "F1_Weighted": 0.9641,
+      "ROC_AUC_OvR": 0.9963
+    },
+    {
+      "Modelo": "LogisticRegression",
+      "Accuracy": 0.96,
+      "Accuracy_std": 0.0105,
+      "F1_Macro": 0.9513,
+      "F1_Weighted": 0.9601,
+      "ROC_AUC_OvR": 0.9962
+    },
+    {
+      "Modelo": "RandomForest",
+      "Accuracy": 0.949,
+      "Accuracy_std": 0.0136,
+      "F1_Macro": 0.9424,
+      "F1_Weighted": 0.9491,
+      "ROC_AUC_OvR": 0.9918
+    },
+    {
+      "Modelo": "GradientBoosting",
+      "Accuracy": 0.95,
+      "Accuracy_std": 0.01,
+      "F1_Macro": 0.942,
+      "F1_Weighted": 0.95,
+      "ROC_AUC_OvR": 0.9924
+    },
+    {
+      "Modelo": "MLPClassifier",
+      "Accuracy": 0.915,
+      "Accuracy_std": 0.0118,
+      "F1_Macro": 0.8974,
+      "F1_Weighted": 0.9151,
+      "ROC_AUC_OvR": 0.9856
+    }
+  ],
+  "without_safety_score": [
+    {
+      "Modelo": "LogisticRegression",
+      "Accuracy": 0.369,
+      "F1_Macro": 0.3469,
+      "ROC_AUC_OvR": 0.5754
+    },
+    {
+      "Modelo": "XGBoost",
+      "Accuracy": 0.463,
+      "F1_Macro": 0.3365,
+      "ROC_AUC_OvR": 0.5775
+    },
+    {
+      "Modelo": "HistGradientBoosting",
+      "Accuracy": 0.452,
+      "F1_Macro": 0.3326,
+      "ROC_AUC_OvR": 0.558
+    },
+    {
+      "Modelo": "RandomForest",
+      "Accuracy": 0.492,
+      "F1_Macro": 0.3001,
+      "ROC_AUC_OvR": 0.5719
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "Safety_Risk_Score",
+      "importance": 5067
+    },
+    {
+      "feature": "Schedule_Deviation",
+      "importance": 1742
+    },
+    {
+      "feature": "Cost_Overrun",
+      "importance": 1349
+    },
+    {
+      "feature": "Actual_Duration",
+      "importance": 1015
+    },
+    {
+      "feature": "Anomaly_Detected",
+      "importance": 885
+    },
+    {
+      "feature": "Actual_Cost",
+      "importance": 743
+    },
+    {
+      "feature": "Planned_Duration",
+      "importance": 642
+    },
+    {
+      "feature": "Material_Usage",
+      "importance": 560
+    },
+    {
+      "feature": "Humidity",
+      "importance": 554
+    },
+    {
+      "feature": "Duration",
+      "importance": 532
+    },
+    {
+      "feature": "Completion_Percentage",
+      "importance": 525
+    },
+    {
+      "feature": "Equipment_Utilization",
+      "importance": 445
+    },
+    {
+      "feature": "Planned_Cost",
+      "importance": 438
+    },
+    {
+      "feature": "Energy_Consumption",
+      "importance": 430
+    },
+    {
+      "feature": "Labor_Hours",
+      "importance": 428
+    },
+    {
+      "feature": "Crack_Width",
+      "importance": 408
+    },
+    {
+      "feature": "Vibration_Level",
+      "importance": 407
+    },
+    {
+      "feature": "Load_Bearing_Capacity",
+      "importance": 396
+    },
+    {
+      "feature": "Temperature",
+      "importance": 372
+    },
+    {
+      "feature": "Air_Quality_Index",
+      "importance": 286
+    },
+    {
+      "feature": "Image_Analysis_Score",
+      "importance": 245
+    },
+    {
+      "feature": "Accident_Count",
+      "importance": 101
+    },
+    {
+      "feature": "Location_New York",
+      "importance": 28
+    },
+    {
+      "feature": "Weather_Condition_Stormy",
+      "importance": 28
+    },
+    {
+      "feature": "Project_Type_Bridge",
+      "importance": 26
+    },
+    {
+      "feature": "Project_Type_Road",
+      "importance": 26
+    },
+    {
+      "feature": "Weather_Condition_Rainy",
+      "importance": 26
+    },
+    {
+      "feature": "Location_Chicago",
+      "importance": 15
+    },
+    {
+      "feature": "Location_Seattle",
+      "importance": 14
+    },
+    {
+      "feature": "Project_Type_Building",
+      "importance": 12
+    },
+    {
+      "feature": "Weather_Condition_Cloudy",
+      "importance": 8
+    },
+    {
+      "feature": "Project_Type_Dam",
+      "importance": 7
+    },
+    {
+      "feature": "Weather_Condition_Snowy",
+      "importance": 7
+    },
+    {
+      "feature": "Weather_Condition_Sunny",
+      "importance": 5
+    },
+    {
+      "feature": "Project_Type_Tunnel",
+      "importance": 4
+    },
+    {
+      "feature": "Location_Los Angeles",
+      "importance": 4
+    },
+    {
+      "feature": "Location_Houston",
+      "importance": 1
+    }
+  ]
+}

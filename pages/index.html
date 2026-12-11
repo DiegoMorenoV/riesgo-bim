@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Riesgo BIM · Evaluación de proyectos</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@0.85.1/build/stlite.css">
+<style>body{margin:0;font:16px system-ui;color:#12334b}#loading{max-width:540px;margin:15vh auto;padding:28px;line-height:1.5}b{color:#00796b;letter-spacing:.12em}progress{accent-color:#00796b;width:100%}</style></head>
+<body><div id="root"><div id="loading"><b>RIESGO BIM</b><h1>Preparando la evaluación</h1><progress></progress><p>La primera carga descarga Python y Streamlit en tu navegador. Puede tardar un minuto.</p></div></div>
+<script type="module">
+const root=document.querySelector('#root');
+try{
+ const {mount}=await import('https://cdn.jsdelivr.net/npm/@stlite/browser@0.85.1/build/stlite.js');
+ const files={};
+ for(const name of ['app.py','inferencia.py']){
+   const r=await fetch('./'+name,{cache:'no-cache'});
+   if(!r.ok)throw Error(name);
+   files[name]=await r.text();
+ }
+ const model=await fetch('./modelo.bin').catch(()=>null);
+ if(model?.ok)files['modelo.bin']=new Uint8Array(await model.arrayBuffer());
+ root.replaceChildren();
+ mount({entrypoint:'app.py',files,streamlitConfig:{'theme.primaryColor':'#00776e','theme.backgroundColor':'#ffffff','theme.secondaryBackgroundColor':'#f1f6f8','theme.textColor':'#17334a','theme.base':'light'}},root);
+}catch(e){root.textContent='No se pudo cargar la aplicación. Revisa tu conexión y vuelve a cargar la página.'}
+</script></body></html>
